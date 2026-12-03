@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাতাসের নিঃশ্বাস 🍃</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #160828 0%, #3a1259 50%, #8f1d5c 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px 25px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.2s ease;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffd166;
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 18px 12px;
+            border-radius: 15px;
+            min-width: 80px;
+            border: 1px solid rgba(255, 209, 102, 0.35);
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff6b6b;
+        }
+
+        .time-box small {
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        /* সারপ্রাইজ মেসেজ সেকশন */
+        #surprise-section {
+            display: none;
+            animation: popUp 1s ease forwards;
+        }
+
+        /* ছবির ডিজাইন */
+        .profile-pic {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffd166;
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.45);
+            margin-bottom: 18px;
+            animation: popUp 1.2s ease;
+        }
+
+        .love-note {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 20px;
+            border-radius: 18px;
+            margin: 15px 0 25px 0;
+            border-left: 4px solid #ffd166;
+            color: #f8f9fa;
+            text-align: center;
+        }
+
+        .birthday-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #ffd166;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border: none;
+            padding: 12px 26px;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: transform 0.2s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .time-box { min-width: 68px; padding: 14px 8px; }
+            .time-box span { font-size: 1.6rem; }
+            .birthday-title { font-size: 1.75rem; }
+            .love-note { font-size: 1.1rem; padding: 20px 15px; }
+            .profile-pic { width: 145px; height: 145px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- কাউন্টডাউন অংশ -->
+        <div id="countdown-section">
+            <h1>অপেক্ষার প্রহর গুনছি... ⏳</h1>
+            <p class="subtitle">বিশেষ একটি মুহূর্তের জন্য আর মাত্র কিছুক্ষণের অপেক্ষা! ২৫ ডিসেম্বর রাত ১১:৫৯ পার হয়ে ঠিক ১২টা বাজলেই পর্দা উঠবে সারপ্রাইজের।</p>
+            
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>দিন</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>ঘণ্টা</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>মিনিট</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>সেকেন্ড</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- সারপ্রাইজ অংশ (২৬ ডিসেম্বর রাত ১২টায় এটি দেখা যাবে) -->
+        <div id="surprise-section">
+            <!-- ছবির জায়গা -->
+            <img src="photo.jpg" alt="বিনাশীনি" class="profile-pic">
+            
+            <div class="love-note">
+                ৩ বছর হতে চলল পথচলা, বুঝিনি কীভাবে সময় আমাকে পাল্লা দিয়ে এগিয়ে গেলো। সাধ্যের মাঝে স্বপ্ন বোনা সেও এক অসাধ্য চেষ্টা করেছি হয়ত পারিনি সুখের রেখায় চন্দন আঁকতে।
+            </div>
+
+            <div class="birthday-title">❝ শুভ জন্মদিন বিনাশীনি ❞</div>
+
+            <button class="btn" onclick="celebrateMore()">আবারও উৎসব হোক! 🎉</button>
+        </div>
+    </div>
+
+    <script>
+        // ২৫ ডিসেম্বর রাত ১১:৫৯:৫৯ এর পর ২৬ ডিসেম্বর রাত ঠিক ১২:০০:০০
+        const targetDate = new Date("December 26, 2026 00:00:00").getTime();
+
+        const countdownSection = document.getElementById("countdown-section");
+        const surpriseSection = document.getElementById("surprise-section");
+
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function celebrateMore() {
+            triggerConfetti();
+        }
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(timerInterval);
+                countdownSection.style.display = "none";
+                surpriseSection.style.display = "block";
+                triggerConfetti();
+                setTimeout(triggerConfetti, 1500);
+                setTimeout(triggerConfetti, 3000);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
